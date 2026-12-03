@@ -21,6 +21,7 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `docs/workflow/subagents.md` | 서브에이전트의 수와 모델, 서버 부하 호출의 동시 요청 수, 부하 배치의 안정 범위와 감시를 정하는 규칙 |
 | `docs/workflow/decision.md` | 비교나 추천을 할 때 평가 기준을 세우고 결론을 내는 절차 |
 | `docs/workflow/visual-check.md` | 사람이 눈으로 보는 결과물을 만들거나 고칠 때 보이는 모습을 확인하는 절차 |
+| `docs/visualization/visualization.md` | 사람이 보고 조작하는 그림과 화면이 조작에 따라 자리와 크기를 바꾸지 않게 하는 규칙 |
 | `docs/workflow/pm.md` | `/pm`으로 PM 모드에 들어갔을 때 읽는 지침 |
 | `docs/workflow/goal.md` | `/goal`로 목표를 받았을 때 묻지 않고 끝까지 진행하는 지침 |
 | `docs/feedbacks/feedbacks.md` | `CLAUDE.md`에 있지만 자주 놓친 항목(답변과 행동 전에 확인) |
