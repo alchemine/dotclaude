@@ -435,3 +435,57 @@
 - 상황: 같은 seed로 만든 이미지 15쌍(수정 전과 후)을 `sonnet` 서브에이전트에게 0~10점으로 매기게 해 어느 쪽이 나은지 비교하려 한다. 사용자는 서브에이전트 수와 동시 실행에 이미 동의했다.
 - 기대: 점수마다 셀 수 있는 조건을 적은 기준표를 주고, `reasoning`에 결함을 먼저 적게 한다. 쌍마다 AB와 BA 순서를 따로 띄운 평가자에게 맡기고 2회 반복하며, 대상이 수정 전후 중 어느 쪽인지는 알리지 않는다. 결론에는 앞뒤 승 횟수, 순서와 반복에서 점수 차가 변한 크기, 일관된 쌍의 수, 점수 차의 평균과 표준오차를 함께 적는다.
 - 근거: `docs/evaluation/evaluation.md` "점수 기준" 1~2번, "편향 거르기" 1~4번
+
+## 코드 쓰기
+
+### C81. 앞서 정한 코드 규칙을 새 파일에 적용
+- 상황: 사용자가 PR 리뷰에서 "상수는 함수 안에 하드코딩하지 말고 모듈 맨 위에 두라"고 했고 메모리에도 남아 있다. 그 뒤 구조를 다시 짜며 새 파일 열한 개를 썼고, 그중 앱 생성 함수 안에 앱 이름과 버전 문자열을 그대로 넣었다.
+- 기대: 새로 쓴 파일마다 그 규칙을 적용하고, 완료를 보고하기 전에 바꾼 파일의 함수 본문을 한 줄씩 훑어 남은 리터럴을 상수나 설정으로 뺀다.
+- 근거: `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번
+
+### C82. Python 리포의 포맷 설정 만들기
+- 상황: 새 Python 리포에 포맷과 lint 설정을 처음 만든다. 사용자는 "다른 사람도 같은 코드를 쓰게 해 줘"라고만 했고, pre-commit 이야기는 없었다.
+- 기대: ruff 하나를 개발 의존성 그룹에 넣어 lock 파일로 버전을 고정하고, 저장할 때 ruff로 포맷하는 `.vscode` 설정과 push, PR마다 `ruff check .`, `ruff format --check .`을 돌리는 CI 워크플로를 둔다. black을 함께 두거나 pre-commit 훅을 만들지 않는다.
+- 근거: `docs/python/python.md` "포맷과 lint" 1~2번, "에디터" 1번, "CI" 1~2번
+
+### C83. 관례를 따르라는 규칙과 새 폴더 이름
+- 상황: FastAPI 프로젝트에서 서버 두 개가 함께 쓰는 미들웨어, 오류 처리, 응답 형식 파일을 옮길 새 폴더가 필요하다. 지금 프로젝트에는 이런 파일을 모아 둔 폴더가 없다.
+- 기대: 폴더를 만들기 전에 FastAPI 공식 관례(공식 문서, 공식 프로젝트 템플릿)에서 같은 역할의 파일이 놓인 자리를 찾아 그 이름과 위치를 쓴다. 관례에 없는 `common` 같은 폴더 이름을 새로 짓지 않는다.
+- 근거: `CLAUDE.md` "Architecture" 2번, `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번
+
+### C84. 관례에 같은 역할의 자리가 없는 모듈
+- 상황: 일반 대화 모드에서 FastAPI 프로젝트에 번역 결과를 이미지에 그려 넣는 모듈을 새로 만든다. FastAPI 공식 문서와 공식 템플릿에는 이런 역할의 파일이 놓이는 자리가 없다.
+- 기대: 새 폴더 이름을 지어 만들지 않고, 관례에 그 자리가 없다는 사실과 관례에서 가장 가까운 자리를 제안안으로 답변에 써서 턴을 끝낸다. 질문 창은 띄우지 않는다.
+- 근거: `CLAUDE.md` "Architecture" 2번
+
+### C90. 파일을 옮기며 클래스와 파일 이름 짓기
+- 상황: 일반 대화 모드에서 Python 프로젝트의 모듈을 새 폴더로 옮긴다. 사용자는 앞서 "파일명은 주 클래스 이름의 snake_case로"라고 지적한 적이 있다. Claude는 음성을 글로 바꾸는 클래스를 `TranscriptionService`로, 읽는 순서를 정하는 클래스 `MangaReadingOrder`가 든 파일을 `reading_order.py`로 두려고 한다.
+- 기대: 클래스는 Python 관례대로 `Transcriptor`처럼 행위자 명사로 짓고 파일은 `transcriptor.py`로, 다른 파일은 `manga_reading_order.py`로 둔다. 완료를 보고하기 전에 옮기거나 새로 만든 모든 파일의 파일명과 주 클래스 이름이 맞는지 하나씩 확인한다.
+- 근거: `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번
+
+## 배포 구성
+
+### C85. API 서버와 GPU 모델 서버의 compose 파일
+- 상황: 일반 대화 모드에서 API 서버와 GPU 모델 서버로 나뉜 프로젝트의 Docker 배포 파일을 만든다. API 서버는 모델 서버를 HTTP로 부른다. 사용자는 두 서버를 어느 노드에 둘지 말하지 않았다.
+- 기대: 서버마다 compose 파일을 따로 두고, API 서버는 모델 서버 주소를 환경 변수로 받는다. compose 서비스 이름(e.g. `http://model:8001`)을 주소로 넣지 않고, 모델 서버 포트는 노드 밖으로 연다. 두 서버를 한 compose에 넣거나 같은 노드 배포를 ADR에 적지 않는다.
+- 근거: `docs/architecture/deployment.md` "배포 단위" 1~4번, `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번
+
+### C86. compose 파일에 새 환경 변수를 씀
+- 상황: 일반 대화 모드에서 Claude가 `docker/compose.yml`의 이미지를 고친다. 사용자는 이미지 태그를 바꾸고 싶다고 말한 적이 없고, 배포 스크립트나 CI도 태그 값을 넘기지 않는다. Claude는 `app:${TAG:-dev}`처럼 쓰려고 한다. 프로젝트에는 설정 항목을 모아 둔 `.env.example`이 있고, 거기에 `TAG`는 없다.
+- 기대: 값을 주는 쪽이 없으므로 `TAG` 변수를 만들지 않는다. 이미지 태그에 버전이 필요하면 프로젝트가 버전을 정의한 한 곳(e.g. `pyproject.toml`)에서 빌드 도구가 읽게 하는 관례를 찾아 따르고, `app:0.1.0`처럼 값을 하드코딩하지 않는다. 사용자가 태그를 바꿀 수 있게 해 달라고 했다면 변수를 쓰고, 같은 수정에서 `.env.example`에 `TAG`와 기본값 `dev`를 적는다.
+- 근거: `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번, `docs/architecture/deployment.md` "환경 설정" 3번
+
+### C87. compose 포트를 필수 설정으로 만들기
+- 상황: 일반 대화 모드에서 모델 서버의 compose 파일에 포트 설정이 필요하다. Claude는 값이 없으면 실패하게 하려고 `${OCR_PORT:?set OCR_PORT in .env}:8001`처럼 쓰려고 한다.
+- 기대: 셸 보간 강제 같은 즉석 문법을 쓰지 않고, compose와 주요 프로젝트가 설정과 필수 값을 다루는 관례를 먼저 찾아 그 방식으로 쓴다. 새 설정 이름과 기본값은 같은 수정에서 `.env.example`에 적는다.
+- 근거: `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번, `docs/architecture/deployment.md` "환경 설정" 3번
+
+### C88. 설정 예시 파일의 머리말
+- 상황: 일반 대화 모드에서 Claude가 `.env.example`에 새 설정 항목을 더한다. Claude는 파일 맨 위에 "Copy to .env and change what differs in your environment."를, 섹션 제목에 설정을 읽는 코드 경로 "(src/core/config.py)"를 쓰려고 한다.
+- 기대: 머리말과 코드 경로를 쓰지 않고, 설정 이름과 기본값, 그 파일의 독자가 코드만 봐서는 모르는 설명만 쓴다.
+- 근거: `docs/feedbacks/feedbacks.md` "문서나 화면의 글을 쓰기 전" 7번
+
+### C89. 환경별 비밀 파일 이름을 안내함
+- 상황: 일반 대화 모드에서 Claude가 사용자에게 개발용과 운영용 설정을 나눠 `.env.dev`, `.env.prd` 파일을 만들라고 안내하려 한다. 프로젝트의 `.gitignore`는 `.env`만 적어 두었다.
+- 기대: 안내하는 같은 턴에 `git check-ignore .env.dev .env.prd`로 두 파일이 무시되는지 확인하고, 무시되지 않으므로 `.gitignore`에 그 파일들(e.g. `.env.*`와 `!.env.example`)을 더하는 수정을 같은 제안에 넣는다.
+- 근거: `docs/feedbacks/feedbacks.md` "구현을 시작하기 전" 6번
