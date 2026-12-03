@@ -2,13 +2,16 @@
 
 Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 
-지금은 Claude Code 기본 세팅 그대로이며, 커스텀 지침, command, hook이 없습니다.
+전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에 둡니다. command와 hook은 없습니다.
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
 | `.gitignore` | 추적할 파일만 허용하는 목록 |
+| `CLAUDE.md` | 모든 프로젝트에 적용하는 지침 |
+| `docs/visualization/logic_graph.md` | 로직 시각화 화면을 만드는 기준 |
+| `docs/visualization/images/` | 기준 화면의 외형을 보이는 이미지 |
 
 ## 설치
 
