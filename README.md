@@ -17,6 +17,7 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `commands/task-worktree.md` | `/task` 와 같은 순서로 worktree 안에서 진행하는 command |
 | `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
 | `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
+| `hooks/notify.sh` | 턴이 끝나면 세션 타이틀을 제목에 넣어 macOS 알림을 띄우는 hook |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic_graph.md` 를 읽게 하는 skill |
 
 ## 설치
@@ -44,7 +45,46 @@ hook은 `settings.json`에 등록해야 동작합니다. `settings.json`은 추�
     ],
     "PreToolUse": [
       { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node ~/.claude/hooks/bash-background.mjs" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "NOTIFY_SKIP_IF_PENDING=1 bash ~/.claude/hooks/notify.sh \"작업 완료\"" }] }
     ]
   }
 }
 ```
+
+### 완료 알림 (`hooks/notify.sh`)
+
+턴이 끝나면 macOS 알림을 띄우고, 알림을 누르면 그 세션의 VS Code 창으로 갑니다.
+`NOTIFY_SKIP_IF_PENDING=1`이면 백그라운드 작업이 남아 있을 때는 알리지 않습니다.
+지금 보고 있는 VS Code 창이 그 세션의 폴더면 알리지 않습니다.
+
+1. `terminal-notifier`를 설치합니다. 없으면 기본 알림(`osascript`)으로 뜨는데, 이 알림을 누르면 VS Code 대신 스크립트 편집기가 열립니다.
+
+   ```bash
+   brew install terminal-notifier
+   ```
+
+2. 알림 권한을 켭니다. 처음 설치하면 권한이 꺼진 채로 기록되어 알림이 뜨지 않습니다.
+   1. `terminal-notifier -message test`를 한 번 실행합니다.
+   2. 시스템 설정 > 알림 > 응용 프로그램 알림 목록에서 `terminal-notifier`를 열고 "알림 허용"을 켭니다.
+   3. 목록에 없으면 `tccutil reset UserNotification fr.julienxx.oss.terminal-notifier`를 실행한 뒤 1번부터 다시 합니다.
+
+3. 알림 아이콘을 VS Code로 바꾸려면 VS Code 아이콘을 단 사본을 만듭니다. 이 단계는 하지 않아도 됩니다. `notify.sh`는 사본이 있으면 사본을 씁니다.
+
+   ```bash
+   DST=~/Applications/claude-notifier.app
+   mkdir -p ~/Applications && cp -R /opt/homebrew/opt/terminal-notifier/terminal-notifier.app "$DST"
+   cp "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns" "$DST/Contents/Resources/Terminal.icns"
+   /usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier fr.julienxx.oss.terminal-notifier.vscode' "$DST/Contents/Info.plist"
+   codesign --force --deep -s - "$DST"
+   "$DST/Contents/MacOS/terminal-notifier" -message test
+   ```
+
+   사본은 별도 앱이라 2번의 알림 권한을 사본(`claude-notifier`)에도 한 번 켜야 합니다.
+
+4. 다른 앱 창을 띄워 둔 상태에서 아래를 실행해, 알림이 뜨고 누르면 VS Code 창이 열리는지 확인합니다.
+
+   ```bash
+   echo "{\"cwd\":\"$PWD\"}" | bash ~/.claude/hooks/notify.sh "테스트"
+   ```
