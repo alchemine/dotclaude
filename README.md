@@ -2,7 +2,7 @@
 
 Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 
-전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에 둡니다. command와 hook은 없습니다.
+전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에 둡니다. command는 없습니다.
 
 ## 구성
 
@@ -12,6 +12,8 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `CLAUDE.md` | 모든 프로젝트에 적용하는 지침 |
 | `docs/visualization/logic_graph.md` | 로직 시각화 화면을 만드는 기준 |
 | `docs/visualization/images/` | 기준 화면의 외형을 보이는 이미지 |
+| `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
+| `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
 
 ## 설치
 
@@ -26,4 +28,19 @@ git reset origin/main          # 작업 트리는 그대로 두고 이력만 받
 git branch -u origin/main
 git status                     # 리포와 다른 파일 확인
 git checkout -- .              # 리포 내용으로 맞출 때만 실행
+```
+
+hook은 `settings.json`에 등록해야 동작합니다. `settings.json`은 추적하지 않으므로 아래 내용을 직접 넣습니다.
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/git-branch.sh" }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node ~/.claude/hooks/bash-background.mjs" }] }
+    ]
+  }
+}
 ```
