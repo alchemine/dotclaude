@@ -2,7 +2,7 @@
 
 Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 
-전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에 둡니다. command는 없습니다.
+전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에, skill은 `skills/` 에, command는 `commands/` 에 둡니다.
 
 ## 구성
 
@@ -12,8 +12,10 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `CLAUDE.md` | 모든 프로젝트에 적용하는 지침 |
 | `docs/visualization/logic_graph.md` | 로직 시각화 화면을 만드는 기준 |
 | `docs/visualization/images/` | 기준 화면의 외형을 보이는 이미지 |
+| `commands/merge-dotclaude.md` | 바뀐 설정을 브랜치, PR, squash 머지로 원격 main 에 합치는 command |
 | `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
 | `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
+| `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic_graph.md` 를 읽게 하는 skill |
 
 ## 설치
 
