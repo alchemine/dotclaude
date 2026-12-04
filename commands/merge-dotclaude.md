@@ -32,8 +32,9 @@ argument-hint: "[브랜치 주제, 생략하면 바뀐 내용으로 정함]"
 - `gh pr merge --squash --delete-branch` 로 머지하고 원격 브랜치를 지운다.
 - 머지가 거절되면 이유를 알리고 멈춘다.
 
-## 5. 로컬 정리
+## 5. 확인
 
-- `git switch main` 뒤 `git pull --ff-only` 로 로컬 main 을 원격에 맞춘다.
-- 로컬 작업 브랜치가 남아 있으면 `git branch -D <브랜치>` 로 지운다.
-- 마지막에 `git status` 가 깨끗한지 확인하고, PR 번호와 링크를 알린다.
+- `gh pr merge --delete-branch` 가 main 으로 옮기고, 원격 main 을 받고, 로컬과 원격 작업 브랜치를 지운다. 여기서는 그 결과만 확인한다.
+- `git fetch --prune origin` 뒤 `git status --short --branch` 가 `## main...origin/main` 한 줄만 보이고, `git branch -a` 에 작업 브랜치가 없는지 본다.
+- 다르면 무엇이 다른지 알리고 멈춘다.
+- PR 번호와 링크를 알린다.
