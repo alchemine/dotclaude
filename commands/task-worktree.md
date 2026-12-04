@@ -11,6 +11,8 @@ argument-hint: "[작업 내용, Jira 키, GitHub 이슈 번호 중 하나]"
 
 ## 2. worktree 만들기
 
+- 만들기 전에 원래 리포의 `.claude/settings.local.json` 의 `env` 에 `CLAUDE_CODE_ENABLE_TASKS: "1"` 과 `CLAUDE_CODE_TASK_LIST_ID` 가 있는지 본다. ID 는 원래 리포의 절대 경로에서 `/` 와 `.` 를 `-` 로 바꾼 값이다. 예: `-Users-admin-workspace-repo-invest-copilot`.
+- 없으면 넣고, `git check-ignore` 로 git 이 이 파일을 무시하는지 본다. 무시하지 않으면 `.git/info/exclude` 에 넣는다. 그다음 세션을 다시 시작해 달라고 알리고 멈춘다. 설정은 세션이 시작할 때 읽히기 때문이다.
 - `task.md` 3단계의 개발 브랜치를 `git worktree add` 로 만든다.
 - 경로는 `${workspaceRoot}/.claude/worktrees/${repoName}/${branchName}` 이다.
   - `${workspaceRoot}`: Claude Code 를 시작한 폴더.
