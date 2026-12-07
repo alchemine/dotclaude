@@ -5,6 +5,6 @@ description: 처리 흐름, 파이프라인, 알고리즘 같은 로직을 사�
 
 # Logic graph
 
-logic graph 화면을 만들거나 고치기 전에 `~/.claude/docs/visualization/logic_graph.md` 를 처음부터 끝까지 읽고, 그 문서의 규칙과 작업 순서를 따른다.
+logic graph 화면을 만들거나 고치기 전에 `~/.claude/docs/visualization/logic-graph/README.md` 를 처음부터 끝까지 읽고, 그 문서의 규칙과 작업 순서를 따른다.
 
-외형은 `~/.claude/docs/visualization/images/` 의 기준 화면 이미지를 열어 보고 맞춘다.
+외형은 `~/.claude/docs/visualization/logic-graph/images/` 의 기준 화면 이미지를 열어 보고 맞춘다.
