@@ -5,4 +5,7 @@
 
 | 문서 | 다루는 것 | 읽을 때 |
 |---|---|---|
+| `~/.claude/docs/evaluation/` | LLM 에게 점수나 승패를 판정시킬 때의 기준표와 편향 거르기 | LLM 에게 결과물을 채점시키거나 둘 중 나은 쪽을 고르게 할 때 |
+| `~/.claude/docs/profile/` | 성능 문제의 측정, 진단 코드 설계, 수정 검증 | 느려짐, 메모리 증가, 간헐적 멈춤을 진단하거나 고칠 때 |
+| `~/.claude/docs/python/` | ruff 포맷과 lint, VS Code 설정, CI 검사 | Python 프로젝트의 포맷, lint, 에디터 설정, CI 검사를 만들거나 고칠 때 |
 | `~/.claude/docs/visualization/logic-graph/` | 로직을 그래프와 실제 실행 값으로 보여 주는 화면의 규칙, 작업 순서, 기준 이미지 | logic graph 화면을 만들거나 고칠 때 |

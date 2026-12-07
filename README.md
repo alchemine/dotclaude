@@ -11,6 +11,9 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `.gitignore` | 추적할 파일만 허용하는 목록 |
 | `CLAUDE.md` | 모든 프로젝트에 적용하는 지침 |
 | `docs/README.md` | `docs/` 의 문서마다 무엇을 다루고 언제 읽는지 적은 색인. `CLAUDE.md` 가 불러와 매 세션에 실림 |
+| `docs/evaluation/README.md` | LLM 에게 점수나 승패를 판정시킬 때의 기준 |
+| `docs/profile/README.md` | 성능 문제를 진단하고 고칠 때의 기준 |
+| `docs/python/README.md` | Python 프로젝트의 포맷, lint, 에디터 설정, CI 검사 기준 |
 | `docs/visualization/logic-graph/README.md` | 로직 시각화 화면을 만드는 기준 |
 | `docs/visualization/logic-graph/images/` | 기준 화면의 외형을 보이는 이미지 |
 | `commands/merge-dotclaude.md` | 바뀐 설정을 브랜치, PR, squash 머지로 원격 main 에 합치는 command |
