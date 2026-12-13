@@ -2,7 +2,7 @@
 
 Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 
-전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에, skill은 `skills/` 에, command는 `commands/` 에 둡니다.
+전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에, skill은 `skills/` 에, command는 `commands/` 에, 프로젝트에서 불러 쓰는 스크립트는 `scripts/` 에 둡니다.
 
 ## 구성
 
@@ -11,18 +11,25 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `.gitignore` | 추적할 파일만 허용하는 목록 |
 | `CLAUDE.md` | 모든 프로젝트에 적용하는 지침 |
 | `docs/README.md` | `docs/` 의 문서마다 무엇을 다루고 언제 읽는지 적은 색인. `CLAUDE.md` 가 불러와 매 세션에 실림 |
+| `docs/documentation/README.md` | 프로젝트의 문서를 두는 자리와 글을 쓸 때의 기준 |
 | `docs/evaluation/README.md` | LLM 에게 점수나 승패를 판정시킬 때의 기준 |
+| `docs/logics/README.md` | 프로젝트의 `docs/logics/` 를 쓰는 기준 |
 | `docs/profile/README.md` | 성능 문제를 진단하고 고칠 때의 기준 |
 | `docs/python/README.md` | Python 프로젝트의 포맷, lint, 에디터 설정, CI 검사 기준 |
+| `docs/visualization/README.md` | 그림, 차트, 화면을 만들 때의 기준 |
 | `docs/visualization/logic-graph/README.md` | 로직 시각화 화면을 만드는 기준 |
 | `docs/visualization/logic-graph/images/` | 기준 화면의 외형을 보이는 이미지 |
 | `commands/merge-dotclaude.md` | 바뀐 설정을 브랜치, PR, squash 머지로 원격 main 에 합치는 command |
-| `commands/task.md` | 작업 하나를 이슈 문서, 재현 테스트, 구현, 검수, PR, merge 순서로 현재 리포에서 진행하는 command |
+| `commands/task.md` | 작업 하나를 이슈 문서, 재현 테스트, 로직 문서, 구현, 검수, PR, merge 순서로 현재 리포에서 진행하는 command |
 | `commands/task-worktree.md` | `/task` 와 같은 순서로 worktree 안에서 진행하는 command |
 | `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
 | `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
 | `hooks/notify.sh` | 턴이 끝나면 세션 타이틀을 제목에 넣어 macOS 알림을 띄우는 hook |
+| `hooks/hide-verification-table.mjs` | 답변 맨 위의 검증 표를 화면에서만 지우는 hook |
+| `skills/handoff/SKILL.md` | 다음 세션이 먼저 읽을 인계 문서를 현재 리포의 `docs/etc/handoff/` 에 쓰는 skill |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic-graph/README.md` 를 읽게 하는 skill |
+| `scripts/logics/visualization.py` | 프로젝트의 `docs/logics/logics.json` 을 읽어 `logics.png` 를 그리는 스크립트 |
+| `scripts/logics/page.html` | 위 스크립트가 찍는 페이지. 칸의 자리와 선의 길을 정해 그림을 그림 |
 
 ## 설치
 
@@ -52,6 +59,9 @@ hook은 `settings.json`에 등록해야 동작합니다. `settings.json`은 추�
     ],
     "Stop": [
       { "hooks": [{ "type": "command", "command": "NOTIFY_SKIP_IF_PENDING=1 bash ~/.claude/hooks/notify.sh \"작업 완료\"" }] }
+    ],
+    "MessageDisplay": [
+      { "hooks": [{ "type": "command", "command": "node ~/.claude/hooks/hide-verification-table.mjs" }] }
     ]
   }
 }

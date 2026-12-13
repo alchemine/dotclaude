@@ -5,8 +5,11 @@
 
 | 문서 | 다루는 것 | 읽을 때 |
 |---|---|---|
+| `~/.claude/docs/documentation/` | 프로젝트의 문서를 두는 자리와, 글에 무엇을 어떻게 쓰는지 | 프로젝트에 문서를 둘 때, 문서 파일, PR 과 이슈의 본문, 화면의 글, 주석을 쓰거나 고칠 때 |
 | `~/.claude/docs/evaluation/` | LLM 에게 점수나 승패를 판정시킬 때의 기준표와 편향 거르기 | LLM 에게 결과물을 채점시키거나 둘 중 나은 쪽을 고르게 할 때 |
+| `~/.claude/docs/logics/` | 프로젝트의 지금 로직을 두는 `docs/logics/` 의 파일과 쓰는 법 | 프로젝트의 `docs/logics/` 를 만들거나 고칠 때, 프로젝트의 동작을 물었을 때 |
 | `~/.claude/docs/profile/` | 성능 문제의 측정, 진단 코드 설계, 수정 검증 | 느려짐, 메모리 증가, 간헐적 멈춤을 진단하거나 고칠 때 |
 | `~/.claude/docs/prompts/` | 프롬프트를 쓸 때 참고하는 예시 원문과 그 색인 | 프롬프트를 쓰거나 생성할 때 |
 | `~/.claude/docs/python/` | ruff 포맷과 lint, VS Code 설정, CI 검사 | Python 프로젝트의 포맷, lint, 에디터 설정, CI 검사를 만들거나 고칠 때 |
+| `~/.claude/docs/visualization/` | 그림, 차트, 화면이 갖출 것과 만든 뒤의 확인 | 그림, 차트, 화면을 만들거나 고칠 때 |
 | `~/.claude/docs/visualization/logic-graph/` | 로직을 그래프와 실제 실행 값으로 보여 주는 화면의 규칙, 작업 순서, 기준 이미지 | logic graph 화면을 만들거나 고칠 때 |
