@@ -24,7 +24,7 @@ argument-hint: "[작업 내용, Jira 키, GitHub 이슈 번호 중 하나]"
 
 - `.venv` 는 새로 만들지 않고 원래 리포의 것을 쓴다. 브랜치에서 의존성 파일을 바꾸면 worktree 에 `.venv` 를 따로 만든다.
 - git 이 추적하지 않는 원래 리포의 파일(e.g. `docs/`)도 함께 읽는다.
-- git 이 추적하지 않는 경로에 만드는 파일(e.g. `docs/plans/issues/` 의 이슈 문서, `docs/experiments/data/` 의 실험 파일, 실행 로그)은 처음부터 원래 리포에 만든다.
+- git 이 추적하지 않는 경로에 만드는 파일(e.g. `docs/plans/issues/` 의 이슈 문서, `docs/experiments/*/data/` 의 실험 파일, 실행 로그)은 처음부터 원래 리포에 만든다.
 
 ## 4. 정리
 
