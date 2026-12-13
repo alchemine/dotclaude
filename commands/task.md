@@ -13,8 +13,9 @@ Jira 와 Notion 은 쓰는 프로젝트에서만 쓴다.
 
 실험(측정, 모델·프롬프트 비교처럼 서비스 코드가 아닌 시도)은 어느 단계에서 하든 아래처럼 한다.
 
-- 실험 코드, 노트북, 출력은 `docs/experiments/data/` 에 둔다. 폴더가 없으면 만들고 `.gitignore` 에 넣은 뒤, `git check-ignore` 로 git 이 이 폴더를 무시하는지 확인한다.
-- 실험 기록(목적과 가설, 방법, 결과, 결론)은 `docs/experiments/` 에 문서로 남긴다.
+- 실험마다 `docs/experiments/${실험 이름}/` 폴더를 만든다(e.g. `docs/experiments/v0.4-translation-context/`).
+- 실험 코드, 노트북, 출력은 그 폴더의 `data/` 에 둔다. `.gitignore` 에 `docs/experiments/*/data/` 가 없으면 넣은 뒤, `git check-ignore` 로 git 이 이 폴더를 무시하는지 확인한다.
+- 실험 기록(목적과 가설, 방법, 결과, 결론)은 그 폴더의 `README.md` 에 쓴다.
 
 ## 1. 시작 전 확인
 
