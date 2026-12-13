@@ -18,8 +18,7 @@ Table 1. `docs/logics/` 의 파일.
 | `logics.png` | 로직 그림 |
 | `logics.json` | 그림의 정의 |
 
-- 묶음, 단계, 처리, 처리 방식, 데이터 흐름의 뜻은 `~/.claude/docs/visualization/logic-graph/README.md` 의 "로직 모델"을 따른다.
-- 묶음은 밖에서 따로 받아 쓰는 결과를 내는 구간으로 나눈다. 예: API 경로 하나, 명령 하나.
+- 묶음, 단계, 처리, 처리 방식, 데이터 흐름의 뜻과 묶음을 만드는 기준은 `~/.claude/docs/visualization/logic-graph/README.md` 의 "로직 모델"을 따른다.
 - 요약과 상세는 같은 내용을 두 번 쓴 것이 아니다. 요약은 묶음까지, 상세는 단계와 처리까지 적는다.
 
 
