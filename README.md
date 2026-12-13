@@ -25,6 +25,7 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
 | `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
 | `hooks/notify.sh` | 턴이 끝나면 세션 타이틀을 제목에 넣어 macOS 알림을 띄우는 hook |
+| `skills/handoff/SKILL.md` | 다음 세션이 먼저 읽을 인계 문서를 현재 리포의 `docs/etc/handoff/` 에 쓰는 skill |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic-graph/README.md` 를 읽게 하는 skill |
 
 ## 설치
