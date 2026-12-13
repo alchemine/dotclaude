@@ -2,7 +2,7 @@
 
 Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 
-전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에, skill은 `skills/` 에, command는 `commands/` 에 둡니다.
+전역 지침은 `CLAUDE.md` 에, 작업 전에 찾아 읽는 참조 문서는 `docs/` 에, hook은 `hooks/` 에, skill은 `skills/` 에, command는 `commands/` 에, 프로젝트에서 불러 쓰는 스크립트는 `scripts/` 에 둡니다.
 
 ## 구성
 
@@ -27,6 +27,8 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `hooks/notify.sh` | 턴이 끝나면 세션 타이틀을 제목에 넣어 macOS 알림을 띄우는 hook |
 | `skills/handoff/SKILL.md` | 다음 세션이 먼저 읽을 인계 문서를 현재 리포의 `docs/etc/handoff/` 에 쓰는 skill |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic-graph/README.md` 를 읽게 하는 skill |
+| `scripts/logics/visualization.py` | 프로젝트의 `docs/logics/logics.json` 을 읽어 `logics.png` 를 그리는 스크립트 |
+| `scripts/logics/page.html` | 위 스크립트가 찍는 페이지. 칸의 자리와 선의 길을 정해 그림을 그림 |
 
 ## 설치
 
