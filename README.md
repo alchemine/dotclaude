@@ -25,6 +25,7 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `hooks/git-branch.sh` | 메시지마다 현재 브랜치 이름을 맥락에 넣는 hook |
 | `hooks/bash-background.mjs` | 백그라운드가 아닌 Bash 호출을 막는 hook |
 | `hooks/notify.sh` | 턴이 끝나면 세션 타이틀을 제목에 넣어 macOS 알림을 띄우는 hook |
+| `hooks/hide-verification-table.mjs` | 답변 맨 위의 검증 표를 화면에서만 지우는 hook |
 | `skills/handoff/SKILL.md` | 다음 세션이 먼저 읽을 인계 문서를 현재 리포의 `docs/etc/handoff/` 에 쓰는 skill |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic-graph/README.md` 를 읽게 하는 skill |
 | `scripts/logics/visualization.py` | 프로젝트의 `docs/logics/logics.json` 을 읽어 `logics.png` 를 그리는 스크립트 |
@@ -58,6 +59,9 @@ hook은 `settings.json`에 등록해야 동작합니다. `settings.json`은 추�
     ],
     "Stop": [
       { "hooks": [{ "type": "command", "command": "NOTIFY_SKIP_IF_PENDING=1 bash ~/.claude/hooks/notify.sh \"작업 완료\"" }] }
+    ],
+    "MessageDisplay": [
+      { "hooks": [{ "type": "command", "command": "node ~/.claude/hooks/hide-verification-table.mjs" }] }
     ]
   }
 }
