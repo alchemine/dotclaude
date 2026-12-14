@@ -18,9 +18,13 @@ docs/
 │  └─ ${KEY}/README.md    이슈 문서
 ├─ experiments/           무엇을 재 봤나
 │  ├─ README.md           실험마다 한 줄
-│  └─ ${실험명}/
+│  └─ ${실험 이름}/
 │     ├─ README.md        실험 기록
-│     └─ data/            실험 코드, 노트북, 출력. git 에 올리지 않는다
+│     ├─ scripts/         실험 코드와 노트북
+│     └─ data/            데이터만 둔다. git 에 올리지 않는다
+│        ├─ cache/        다시 요청하지 않으려고 저장해 둔 응답
+│        ├─ input/        실험에 넣는 것
+│        └─ output/       실험이 만든 것. 최종 결과는 result/${실행 시각}/ 에 둔다
 └─ etc/                   위 셋에 넣기 애매한 것
    ├─ README.md           폴더마다 한 줄
    └─ ${이름}/            예: handoff
@@ -30,6 +34,9 @@ docs/
 2. 항목을 더하면 같은 작업 안에서 맨 위 `README.md` 에 한 줄을 더한다.
 3. `logics` 는 `~/.claude/docs/logics/README.md` 를, `plans` 와 `experiments` 는 `/task` 를, `etc/handoff` 는 `/handoff` 를 따른다.
 4. 프로젝트에 같은 쓰임의 폴더가 이미 있으면 그 폴더와 이름 규칙을 따른다.
+5. 짝을 이루는 폴더는 같은 이름과 같은 구조를 쓴다.
+   - 예: `data/input/${종류}/${이름}/` 과 `data/output/${종류}/${이름}/`.
+6. `plans` 와 `experiments` 의 항목 폴더 맨 위에는 `README.md` 와 하위 폴더만 둔다. 문서에 싣는 그림과 예제 파일은 그것을 만드는 코드 옆에 둔다.
 
 
 ## 독자는 그 글만 본다

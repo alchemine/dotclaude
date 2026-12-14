@@ -14,7 +14,11 @@ Jira 와 Notion 은 쓰는 프로젝트에서만 쓴다.
 실험(측정, 모델·프롬프트 비교처럼 서비스 코드가 아닌 시도)은 어느 단계에서 하든 아래처럼 한다.
 
 - 실험마다 `docs/experiments/${실험 이름}/` 폴더를 만든다(e.g. `docs/experiments/v0.4-translation-context/`).
-- 실험 코드, 노트북, 출력은 그 폴더의 `data/` 에 둔다. `.gitignore` 에 `docs/experiments/*/data/` 가 없으면 넣은 뒤, `git check-ignore` 로 git 이 이 폴더를 무시하는지 확인한다.
+- 실험 코드와 노트북은 그 폴더의 `scripts/` 에 둔다.
+- 데이터는 그 폴더의 `data/` 에 두고, `data/` 에는 데이터만 둔다.
+  - `data/cache/`, `data/input/`, `data/output/` 으로 나누고, 최종 결과는 `data/output/result/${실행 시각}/` 에 둔다.
+  - `.gitignore` 에 `docs/experiments/*/data/` 가 없으면 넣은 뒤, `git check-ignore` 로 git 이 이 폴더를 무시하는지 확인한다.
+- 견줄 대상(모델, 프롬프트)은 개수를 정해 두지 않고 설정에서 목록으로 받는다. 설정의 이름은 프로젝트가 이미 쓰는 이름을 따른다.
 - 실험 기록(목적과 가설, 방법, 결과, 결론)은 그 폴더의 `README.md` 에 쓴다.
 - `docs/experiments/README.md` 에는 실험마다 한 줄(이름, 다룬 것, 결론)을 둔다. 실험을 더하면 같은 작업 안에서 한 줄을 더한다.
 
@@ -41,7 +45,7 @@ PR 대상 브랜치는 아래 순서로 정한다.
 ## 3. 개발 브랜치
 
 - 이름은 `${type}/${user}/${key}-${title}` 로 한다.
-  - `${type}`: 새 기능과 개선은 `feature`, 오류 수정은 `fix`, 리팩터링은 `refactor`, 그 밖에는 `chore`.
+  - `${type}`: 새 기능과 개선은 `feature`, 오류 수정은 `fix`, 리팩터링은 `refactor`, 실험은 `exp`, 그 밖에는 `chore`.
   - `${user}`: `git config user.name` 의 값.
   - `${title}`: 티켓이나 이슈의 제목을 영어로 옮겨 소문자, 숫자, `-` 만 남긴 것.
 - main 에서 만들고 체크아웃한다. 릴리스 브랜치에서 만들면 다른 기능의 변경이 섞이기 때문이다.
