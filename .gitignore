@@ -6,4 +6,7 @@
 !/commands/
 !/hooks/
 !/skills/
+/skills/*
+!/skills/handoff/
+!/skills/logic-graph/
 !/scripts/
