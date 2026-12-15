@@ -50,7 +50,7 @@ Table 1. 대표 답변의 깨졌던 곳과 화면에 남은 별표 수.
 
 #### 전체 테스트
 
-테스트 파일: `tests/issues/ISSUE_79/` 의 `conftest.mjs`, `test_issues_ISSUE_79_main.mjs`, `test_issues_ISSUE_79_scenario_1.mjs`, `test_issues_ISSUE_79_scenario_2.mjs`, `test_issues_ISSUE_79_unittest.mjs`
+테스트 파일: [conftest.mjs](https://github.com/alchemine/dotclaude/blob/aa4166b149ab46aea339508caf2e6efdf2453b91/tests/issues/ISSUE_79/conftest.mjs), [test_issues_ISSUE_79_main.mjs](https://github.com/alchemine/dotclaude/blob/aa4166b149ab46aea339508caf2e6efdf2453b91/tests/issues/ISSUE_79/test_issues_ISSUE_79_main.mjs), [test_issues_ISSUE_79_scenario_1.mjs](https://github.com/alchemine/dotclaude/blob/aa4166b149ab46aea339508caf2e6efdf2453b91/tests/issues/ISSUE_79/test_issues_ISSUE_79_scenario_1.mjs), [test_issues_ISSUE_79_scenario_2.mjs](https://github.com/alchemine/dotclaude/blob/aa4166b149ab46aea339508caf2e6efdf2453b91/tests/issues/ISSUE_79/test_issues_ISSUE_79_scenario_2.mjs), [test_issues_ISSUE_79_unittest.mjs](https://github.com/alchemine/dotclaude/blob/aa4166b149ab46aea339508caf2e6efdf2453b91/tests/issues/ISSUE_79/test_issues_ISSUE_79_unittest.mjs)
 
 Table 2. 검증 내용과 수정 전후.
 
