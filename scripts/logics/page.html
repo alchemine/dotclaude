@@ -48,7 +48,8 @@ const BADGE_R = 8
 const BADGE_STEP = 18
 const CHANNEL_STEP = 9
 const FIT_PAD = 12
-const EDGE_ALPHA = 0.6 // 선은 칸과 글자보다 흐리게 그린다
+const EDGE_ALPHA = 0.4 // 선은 칸과 글자보다 흐리게 그린다
+const IO_PER_ROW = 5 // 입출력 칸을 한 줄에 놓는 최대 개수
 const HOP = 4 // 선이 다른 값의 선을 넘어가는 호의 반지름
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
@@ -123,6 +124,9 @@ function items() {
   return [...ioTop.map(io), ...boxes, ...ioBottom.map(io)]
 }
 
+// 칸을 가로로 이은 줄의 폭
+const rowWidth = (row) => row.reduce((sum, c) => sum + c.w, 0) + GAP_X * (row.length - 1)
+
 function measure(item, maxW) {
   if (item.kind !== 'box') {
     item.w = textWidth(item.title, item.kind === 'step') + PAD_TEXT + (item.kind === 'io' ? 0 : STRIPE)
@@ -152,7 +156,7 @@ function measure(item, maxW) {
     row.push(c)
   }
   close()
-  item.rowWidths = item.rows.map((r) => r.reduce((sum, c) => sum + c.w, 0) + GAP_X * (r.length - 1))
+  item.rowWidths = item.rows.map(rowWidth)
   item.rowHeights = item.rows.map((r) => Math.max(...r.map((c) => c.h)))
   item.w = Math.max(textWidth(item.title, true), ...item.rowWidths) + 2 * BOX_PAD
   item.h = BOX_TITLE + BOX_PAD + item.rowHeights.reduce((sum, h) => sum + h, 0) + GAP_ROW * (item.rows.length - 1) + BOX_FOOT
@@ -175,17 +179,38 @@ function place(item, x, y, out) {
   })
 }
 
-// 맨 바깥의 칸과 상자는 위에서 아래로 한 줄에 하나씩 가운데에 맞춰 놓는다.
+// 맨 바깥의 줄. 상자는 한 줄을 혼자 쓴다.
+// 입출력 칸은 정의 순서대로 한 줄에 IO_PER_ROW 개까지 가로로 잇고, 폭을 넘으면 그 전이라도 다음 줄로 넘긴다.
+function topRows(top, maxW) {
+  const rows = []
+  for (const item of top) {
+    const last = rows.at(-1)
+    const joins = last && item.kind === 'io' && last[0].kind === 'io' && last.length < IO_PER_ROW && rowWidth([...last, item]) <= maxW
+    if (joins) last.push(item)
+    else rows.push([item])
+  }
+  return rows
+}
+
+// 맨 바깥의 줄은 위에서 아래로 가운데에 맞춰 놓고, 같은 줄의 칸은 높이 가운데를 맞춘다.
 function layout(width) {
   const top = items()
-  for (const item of top) measure(item, width - 2 * MARGIN)
-  const contentW = Math.max(...top.map((item) => item.w))
+  const maxW = width - 2 * MARGIN
+  for (const item of top) measure(item, maxW)
+  const rows = topRows(top, maxW)
+  const widths = rows.map(rowWidth)
+  const contentW = Math.max(...widths)
   const all = []
   let y = MARGIN
-  top.forEach((item, i) => {
-    place(item, MARGIN + (contentW - item.w) / 2, y, all)
-    item.row = `top#${i}`
-    y += item.h + GAP_TOP
+  rows.forEach((row, r) => {
+    const h = Math.max(...row.map((item) => item.h))
+    let x = MARGIN + (contentW - widths[r]) / 2
+    for (const item of row) {
+      place(item, x, y + (h - item.h) / 2, all)
+      item.row = `top#${r}`
+      x += item.w + GAP_X
+    }
+    y += h + GAP_TOP
   })
   return all
 }

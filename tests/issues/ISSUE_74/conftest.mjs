@@ -1,4 +1,4 @@
-// 이슈 74 의 테스트가 함께 쓰는 입력과 도구.
+// 이슈 ISSUE_74 의 테스트가 함께 쓰는 입력과 도구.
 // 입력은 `fixtures/` 의 실제 답변이다. `lead-` 는 표 위에 글이 있는 답변, `first-` 는 표로 시작하는 답변이다.
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
