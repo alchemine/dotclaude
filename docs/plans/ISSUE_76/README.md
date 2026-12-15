@@ -49,7 +49,7 @@ Table 1. 실제 정의 두 개의 입출력 칸 줄 수, 선의 불투명도, �
 
 #### 전체 테스트
 
-테스트 파일: `tests/issues/ISSUE_76/test_issues_ISSUE_76_main.mjs`, `test_issues_ISSUE_76_scenario_1.mjs`, `test_issues_ISSUE_76_unittest.mjs`
+테스트 파일: [conftest.mjs](https://github.com/alchemine/dotclaude/blob/8994545281a30ad1f8690c17cceaa3260f7c18e3/tests/issues/ISSUE_76/conftest.mjs), [test_issues_ISSUE_76_main.mjs](https://github.com/alchemine/dotclaude/blob/8994545281a30ad1f8690c17cceaa3260f7c18e3/tests/issues/ISSUE_76/test_issues_ISSUE_76_main.mjs), [test_issues_ISSUE_76_scenario_1.mjs](https://github.com/alchemine/dotclaude/blob/8994545281a30ad1f8690c17cceaa3260f7c18e3/tests/issues/ISSUE_76/test_issues_ISSUE_76_scenario_1.mjs), [test_issues_ISSUE_76_unittest.mjs](https://github.com/alchemine/dotclaude/blob/8994545281a30ad1f8690c17cceaa3260f7c18e3/tests/issues/ISSUE_76/test_issues_ISSUE_76_unittest.mjs)
 
 Table 2. 검증 내용과 수정 전후.
 
