@@ -18,15 +18,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { REAL, checkRows, hasReal, real, render } from './conftest.mjs'
+import { REAL, checkRows, hasReal, real, render, sides } from './conftest.mjs'
 
 for (const name of Object.keys(REAL)) {
-  test(`${name}: 입출력 칸이 위와 아래에서 각각 한 줄에 놓이고 선이 더 흐리다`, { skip: !hasReal(name) && `${REAL[name]} 이 없다` }, () => {
+  // ISSUE_78 에서 출력 칸은 한 줄에 하나씩 세로로 놓기로 바꿨다.
+  test(`${name}: 입력 칸은 한 줄에, 출력 칸은 한 줄에 하나씩 놓이고 선이 더 흐리다`, { skip: !hasReal(name) && `${REAL[name]} 이 없다` }, () => {
     const logics = real(name)
     const drawing = render(logics)
     for (const side of ['top', 'bottom']) {
       const rows = checkRows(assert, drawing, logics, side)
-      assert.equal(rows.length, 1, `${side} 의 입출력 칸이 ${rows.length}줄에 놓였다`)
+      const expected = side === 'top' ? 1 : sides(logics).bottom.length
+      assert.equal(rows.length, expected, `${side} 의 입출력 칸이 ${rows.length}줄에 놓였다`)
     }
     assert.ok(drawing.opacity < 0.6, `선의 불투명도가 ${drawing.opacity} 다`)
   })

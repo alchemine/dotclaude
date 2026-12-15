@@ -76,7 +76,7 @@ PY2
 fi
 
 header="Claude Code"
-[ -n "$title" ] && header="Claude Code · $title"
+[ -n "$title" ] && header="Claude Code: $title"
 
 # 세션의 작업 폴더. 알림을 누르면 이 폴더가 열린 VS Code 창으로 간다.
 cwd=$(printf '%s' "$input" | /usr/bin/python3 -c 'import sys,json

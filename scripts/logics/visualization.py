@@ -72,6 +72,31 @@ def problems(logics: dict) -> list[str]:
         touched.update((sender, receiver))
     for name in sorted(set(io) - touched):
         found.append(f"io {name!r}: 닿는 흐름이 없다")
+    found.extend(value_problems(logics))
+    return found
+
+
+def value_problems(logics: dict) -> list[str]:
+    """values 에서 찾은 문제. values 가 없으면 빈 목록이다."""
+    values = logics.get("values")
+    if values is None:
+        return []
+    if not isinstance(values, dict):
+        return ["values 는 값 이름을 열쇠로 하는 객체다"]
+    found = []
+    names = {flow[2] for flow in logics.get("flows", []) if len(flow) == 3}
+    for name in sorted(names - set(values)):
+        found.append(f"값 {name!r}: values 에 설명과 형식이 없다")
+    for name, entry in values.items():
+        if name not in names:
+            found.append(f"값 {name!r}: flows 에 없는 값 이름이다")
+        elif not isinstance(entry, dict) or not all(
+            isinstance(entry.get(key), str) and entry[key]
+            for key in ("description", "type")
+        ):
+            found.append(f"값 {name!r}: description 과 type 을 글자로 적는다")
+        elif not isinstance(entry.get("example", ""), str):
+            found.append(f"값 {name!r}: example 은 글자로 적는다")
     return found
 
 

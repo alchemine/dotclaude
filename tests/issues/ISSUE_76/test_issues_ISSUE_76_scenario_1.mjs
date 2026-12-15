@@ -29,11 +29,13 @@ const SIDE_NAMES = { top: '입력 칸', bottom: '출력 칸' }
 
 for (const side of ['top', 'bottom']) {
   for (const n of COUNTS) {
-    test(`${SIDE_NAMES[side]} ${n}개는 ${Math.ceil(n / PER_ROW)}줄에 놓인다`, { skip }, () => {
+    // ISSUE_78 에서 출력 칸은 한 줄에 하나씩 세로로 놓기로 바꿨다.
+    const expected = side === 'top' ? Math.ceil(n / PER_ROW) : n
+    test(`${SIDE_NAMES[side]} ${n}개는 ${expected}줄에 놓인다`, { skip }, () => {
       const logics = withIoCount(real('dotfiles'), side, n)
       assert.equal(sides(logics)[side].length, n)
       const rows = checkRows(assert, render(logics), logics, side)
-      assert.equal(rows.length, Math.ceil(n / PER_ROW), `${rows.length}줄에 놓였다`)
+      assert.equal(rows.length, expected, `${rows.length}줄에 놓였다`)
     })
   }
 
