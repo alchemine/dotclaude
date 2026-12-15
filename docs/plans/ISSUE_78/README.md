@@ -83,7 +83,7 @@ Table 1. 실제 정의 두 개의 선, 번호표, 번호.
 
 #### 전체 테스트
 
-테스트 파일: `tests/issues/ISSUE_78/conftest.mjs`, `test_issues_ISSUE_78_main.mjs`, `test_issues_ISSUE_78_scenario_1.mjs`, `test_issues_ISSUE_78_unittest.mjs`
+테스트 파일: [conftest.mjs](https://github.com/alchemine/dotclaude/blob/08fa5151107b015c5c6091b614a5df5b48b6195a/tests/issues/ISSUE_78/conftest.mjs), [test_issues_ISSUE_78_main.mjs](https://github.com/alchemine/dotclaude/blob/08fa5151107b015c5c6091b614a5df5b48b6195a/tests/issues/ISSUE_78/test_issues_ISSUE_78_main.mjs), [test_issues_ISSUE_78_scenario_1.mjs](https://github.com/alchemine/dotclaude/blob/08fa5151107b015c5c6091b614a5df5b48b6195a/tests/issues/ISSUE_78/test_issues_ISSUE_78_scenario_1.mjs), [test_issues_ISSUE_78_unittest.mjs](https://github.com/alchemine/dotclaude/blob/08fa5151107b015c5c6091b614a5df5b48b6195a/tests/issues/ISSUE_78/test_issues_ISSUE_78_unittest.mjs)
 
 Table 2. 검증 내용과 수정 전후.
 
@@ -101,7 +101,7 @@ Table 2. 검증 내용과 수정 전후.
 
 - 21개 중 0개 → 21개(100%) 통과.
 - 출력 칸을 세로로 놓기로 바꾸어, `tests/issues/ISSUE_76/` 의 출력 칸 줄 수 기대를 "한 줄에 하나씩"으로 고쳤다.
-- `tests/issues/` 의 테스트 94개가 모두 통과한다.
+- main 에 먼저 합쳐진 ISSUE_79 를 포함해 `tests/issues/` 의 테스트 163개가 모두 통과한다.
 
 ### References
 
