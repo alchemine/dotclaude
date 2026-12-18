@@ -4,10 +4,11 @@
 // 변환 하나가 실패하면 그 변환만 건너뛴다. 입력을 읽을 수 없거나 바뀐 것이 없으면 아무것도 출력하지 않아, 원문이 그대로 보인다.
 import { readFileSync } from 'node:fs'
 
+import { appendTopicTree } from './append-topic-tree.mjs'
 import { hideVerificationTable } from './hide-verification-table.mjs'
 import { movePunctuationOutOfEmphasis } from './move-punctuation-out-of-emphasis.mjs'
 
-const TRANSFORMS = [hideVerificationTable, movePunctuationOutOfEmphasis]
+const TRANSFORMS = [hideVerificationTable, movePunctuationOutOfEmphasis, appendTopicTree]
 
 let input
 try {
