@@ -4,10 +4,13 @@
 !/CLAUDE.md
 !/docs/
 !/commands/
+!/agents/
 !/hooks/
 !/skills/
 /skills/*
 !/skills/handoff/
 !/skills/logic-graph/
+!/skills/refine/
+!/skills/topics/
 !/scripts/
 !/tests/
