@@ -13,7 +13,7 @@ description: ~/.claude/docs/feedbacks/ 에 쌓인 피드백 기록에서 근본 
 
 ## 1. 반영할 기록 고르기
 
-1. 반영하지 않은 기록을 고른다. 인자로 번호를 받았으면 그 기록만 고른다.
+1. 반영하지 않은 기록을 고른다. 인자로 번호를 받았으면 그 기록만 고르고, 번호가 아닌 인자는 고를 기록을 좁히지 않는다.
    ```
    jq -c 'select(.reflected == false)' ~/.claude/docs/feedbacks/metadata.jsonl
    ```
