@@ -19,6 +19,9 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `docs/visualization/README.md` | 그림, 차트, 화면을 만들 때의 기준 |
 | `docs/visualization/logic-graph/README.md` | 로직 시각화 화면을 만드는 기준 |
 | `docs/visualization/logic-graph/images/` | 기준 화면의 외형을 보이는 이미지 |
+| `commands/easy.md` | 뒤에 붙인 말을 그 턴만 sonnet high 로 답하게 하는 command |
+| `commands/normal.md` | 뒤에 붙인 말을 그 턴만 opus high 로 답하게 하는 command |
+| `commands/hard.md` | 뒤에 붙인 말을 그 턴만 fable high 로 답하게 하는 command |
 | `commands/merge-dotclaude.md` | 바뀐 설정을 브랜치, PR, squash 머지로 원격 main 에 합치는 command |
 | `commands/refine.md` | 쌓인 피드백 기록으로 규칙을 고치는 명령. `skills/refine/SKILL.md` 의 절차를 따른다 |
 | `commands/summarize.md` | 프로젝트나 그 안의 한 주제를 처음 보는 사람도 이해하는 요약 문서로 만드는 command |
@@ -34,9 +37,10 @@ Claude Code의 전역 설정(`~/.claude`)을 보관하는 저장소입니다.
 | `hooks/move-punctuation-out-of-emphasis.mjs` | 문장부호 바로 뒤에서 닫혀 풀린 볼드와 이탤릭을, 문장부호를 별표 밖으로 옮겨 화면에서만 강조로 보이게 하는 변환 |
 | `hooks/append-topic-tree.mjs` | `### 합` 줄이 있는 답변 끝에, 그 세션이 든 토픽의 작업트리를 화면에서만 붙이는 변환 |
 | `scripts/topics/render.mjs` | 토픽 파일 `~/.claude/topics/${토픽 ID}/metadata.json` 을 읽어 작업트리 글을 그리는 스크립트 |
-| `scripts/topics/update.mjs` | 토픽 파일을 같은 폴더의 `lock` 을 잡은 채로 만들거나 고쳐 써서, 여러 세션이 함께 고쳐도 덮어쓰지 않게 하는 스크립트 |
+| `scripts/topics/update.mjs` | 토픽 파일을 같은 폴더의 `lock` 을 잡은 채로 만들거나 고쳐 써서, 여러 세션이 함께 고쳐도 덮어쓰지 않게 하는 스크립트. 쓰기 전에 키와 값이 `topics` skill 이 정한 꼴인지 검사하고, 틀리면 쓰지 않음 |
 | `scripts/lib/lock.mjs` | 여러 세션이 함께 고치는 파일을 `lock` 파일로 잠근 채 고치고, 임시 파일과 rename 으로 바꿔 넣는 모듈 |
 | `scripts/feedbacks/metadata.mjs` | `docs/feedbacks/metadata.jsonl` 에 기록의 줄을 잠근 채로 덧붙이거나 고치는 스크립트 |
+| `scripts/hooks/check-registration.mjs` | `hooks/` 의 파일 가운데 `settings.json` 에서 닿지 않아 돌지 않는 파일을 알려 주는 스크립트 |
 | `skills/handoff/SKILL.md` | 다음 세션이 먼저 읽을 인계 문서를 현재 리포의 `docs/etc/handoff/` 에 쓰는 skill |
 | `skills/logic-graph/SKILL.md` | logic graph를 만들 때 `docs/visualization/logic-graph/README.md` 를 읽게 하는 skill |
 | `skills/refine/SKILL.md` | 피드백 기록에서 근본 원인을 찾아 묶고, 고칠 안을 세워 고친 뒤, 기록 사례, 일반화 사례, 되돌림 사례로 검증하는 절차 |
@@ -83,6 +87,12 @@ hook은 `settings.json`에 등록해야 동작합니다. `settings.json`은 추�
     ]
   }
 }
+```
+
+넣은 뒤와 리포의 업데이트를 받은 뒤에는 아래 명령으로 등록에서 빠진 hook 파일이 없는지 확인합니다. 리포에 hook 파일이 더해져도 `settings.json` 은 따라 바뀌지 않기 때문입니다. 빠진 파일이 없으면 아무것도 출력하지 않고, 있으면 그 파일 이름을 출력합니다.
+
+```bash
+node ~/.claude/scripts/hooks/check-registration.mjs
 ```
 
 ### 완료 알림 (`hooks/notify.sh`)
